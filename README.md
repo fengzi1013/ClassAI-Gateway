@@ -5,7 +5,7 @@
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.110%2B-009688?logo=fastapi&logoColor=white">
   <img alt="SQLite" src="https://img.shields.io/badge/SQLite-WAL-003B57?logo=sqlite&logoColor=white">
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D4?logo=windows&logoColor=white">
-  <img alt="License" src="https://img.shields.io/badge/License-TBD-lightgrey">
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-2ea44f">
 </p>
 
 一台教师机 + 一个浏览器，就能把大模型接进机房上课。后端跑在教师电脑上，学生机不需要装任何东西，也不需要知道 API Key。
@@ -36,6 +36,7 @@
 - [常见问题](#常见问题)
 - [已知限制](#已知限制)
 - [文档索引](#文档索引)
+- [许可](#许可)
 
 ---
 
@@ -247,7 +248,8 @@ classai-gateway/
 ├─ backup_data.bat          备份 data 到 backups/
 ├─ requirements.txt
 ├─ .env.example
-└─ .gitignore
+├─ .gitignore
+└─ LICENSE                  MIT 许可证
 ```
 
 ---
@@ -365,12 +367,17 @@ PYTHONPATH=. pytest -q                        # 47 项冒烟测试
 | [docs/CHANGELOG.md](docs/CHANGELOG.md) | 3.1 版本变更记录 |
 | [docs/patches/](docs/patches/) | 历史补丁：导航改版、评价脱敏、批注修复、驾驶舱、课堂按班加入等 |
 | [tools/README_模拟提交.md](tools/README_模拟提交.md) | 模拟学生提交与自动打分脚本用法 |
+| [LICENSE](LICENSE) | MIT 许可证全文 |
 
 ---
 
 ## 许可
 
-仓库暂未声明开源许可证（License: TBD）。在补充 LICENSE 之前，默认保留所有权利 —— 如需用于商业分发或二次开发，请先联系作者。
+本项目采用 [MIT License](LICENSE)，Copyright (c) 2026 fengzi1013。
+
+你可以自由使用、修改、分发，也可以用于商业目的，只需保留版权声明与许可声明。软件按“原样”提供，不附带任何担保。
+
+> 如需改为 AGPL-3.0 等传染性更强的许可，替换 `LICENSE` 文件内容并更新本段与顶部徽章即可。
 
 ## 免责声明
 
