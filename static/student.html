@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ClassAI 学生学习中心</title>
+<style>
+:root{font-family:system-ui,"Microsoft YaHei",sans-serif;color:#172235;background:#f3f6fb}*{box-sizing:border-box}body{margin:0}.top{background:#173b68;color:white;padding:14px max(18px,calc((100% - 1050px)/2));display:flex;flex-direction:column;gap:10px}.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top-row>strong{white-space:nowrap;font-size:17px;letter-spacing:.3px}.brandline{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-width:0}.brandline>strong{white-space:nowrap}.top-identity{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#d8e9fb}.top-identity span{white-space:nowrap}.top-identity #student{font-size:18px;font-weight:800;color:#fff;letter-spacing:.3px}.quota-inline{font-size:12px;color:#64748b;margin-left:auto;white-space:nowrap}.top .right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.top button{white-space:nowrap}.wrap{max-width:1050px;margin:22px auto;padding:0 16px}.panel{background:white;border:1px solid #e1e8f0;border-radius:16px;padding:18px;box-shadow:0 8px 26px #102a430b}.meta{display:flex;gap:12px;flex-wrap:wrap;color:#52657c;font-size:14px}.student-identity{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px;margin-bottom:14px;border:2px solid #8bb9e8;border-left:8px solid #1769aa;border-radius:14px;background:linear-gradient(100deg,#eaf4ff,#f7fbff);box-shadow:0 5px 18px #1769aa18}.student-identity #student{font-size:21px;font-weight:850;color:#123d68}.student-identity #course{font-size:16px;font-weight:750;color:#274b70}.student-identity #device{font-size:15px;color:#385a7b}.student-identity #quota{font-size:18px;font-weight:850;color:#0d6848;background:#dff7eb;border:1px solid #a9e6c5;padding:8px 13px;border-radius:10px}.chat{height:52vh;min-height:340px;overflow:auto;padding:12px 3px}.msg{padding:12px 15px;border-radius:14px;margin:10px 0;max-width:88%;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}.user{background:#e7f1ff;margin-left:auto}.ai{background:#f1f5f9}.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}textarea,input,select{font:inherit;border:1px solid #cbd5e1;border-radius:10px;padding:11px;width:100%}textarea{min-height:85px;resize:vertical}button,.file{border:0;border-radius:10px;padding:10px 16px;background:#1769aa;color:white;font:inherit;cursor:pointer}.secondary{background:#e8eef5;color:#24364b}button:disabled{opacity:.5;cursor:not-allowed}.hint{font-size:13px;color:#64748b;line-height:1.6}.right{display:flex;gap:8px;align-items:center}.status{font-size:13px;color:#d5eaff}.mode{width:auto;min-width:170px}.login{max-width:420px;margin:8vh auto;padding:0 16px}.login h2{margin-top:0}.field{margin:12px 0}.field label{display:block;font-size:14px;margin-bottom:6px;color:#52657c}.hidden{display:none!important}.notice{padding:12px;border-radius:10px;background:#fff8e6;color:#7c5200;font-size:13px}@media(max-width:600px){.chat{height:48vh}.top{padding:13px 16px}.msg{max-width:95%}.top-row{gap:8px}.top-identity{gap:6px 10px}.top-identity #course{white-space:normal;font-size:12.5px;flex:1 1 100%}}
+.task-section .task-section-title{font-size:25px;font-weight:800;line-height:1.55;color:#173b68}.task-section #taskList{font-size:19px;line-height:1.9;color:#24364b}.task-card{border:1px solid #d8e2ee;border-radius:14px;padding:18px;margin:12px 0;background:#fff}.task-card h3{font-size:23px;line-height:1.6;margin:0 0 14px;color:#173b68}.task-card .task-content{font-size:19px;line-height:1.95;margin:11px 0;color:#24364b}.task-card .task-content strong{font-weight:750}.task-card button,.task-card input[type=file]{font-size:17px}.task-card .hint{font-size:15px}.learning-overlay{position:fixed;inset:0;z-index:1000;background:rgba(15,30,50,.58);display:flex;align-items:center;justify-content:center;padding:22px;overflow:auto}.learning-overlay.hidden{display:none!important}.learning-dialog{width:min(900px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:18px;padding:24px;box-shadow:0 22px 70px #071a33a6}.learning-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e5eaf0;padding-bottom:12px;margin-bottom:16px}.learning-head h2{margin:0;color:#173b68}.learning-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:16px 0 24px}.learning-stat{background:#f3f7fc;border:1px solid #e1e8f0;border-radius:12px;padding:14px}.learning-stat small{display:block;color:#64748b}.learning-stat strong{display:block;font-size:26px;color:#173b68;margin-top:5px}
+.eval-box{margin-top:14px;padding:15px 16px;background:#f8fbff;border:1px solid #dbe6f3;border-radius:14px}
+.eval-score{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.eval-label{font-size:16px;color:#475569}
+.eval-score b{font-size:34px;line-height:1.1;font-weight:800}
+.eval-unit{font-size:15px;color:#64748b}
+.eval-title{margin:16px 0 8px;font-size:16px;font-weight:750;color:#173b68}
+.eval-summary{margin:9px 0 2px;font-size:15px;line-height:1.85;color:#33465e}
+.eval-summary:empty{display:none}
+.eval-dims{display:grid;gap:10px}
+.eval-dim{display:grid;grid-template-columns:minmax(4.8em,auto) 1fr 3.6em;gap:9px;align-items:center;font-size:15px}
+.eval-dim-name{color:#24364b}
+.eval-bar{height:8px;background:#e3ebf5;border-radius:99px;overflow:hidden}
+.eval-bar i{display:block;height:100%;border-radius:99px}
+.eval-dim-score{text-align:right;font-variant-numeric:tabular-nums;color:#475569;font-size:14px}
+.eval-dim-comment{margin:3px 0 0;font-size:14px;line-height:1.75;color:#5b6b80}
+.eval-more{margin-top:14px}
+.eval-more summary{cursor:pointer;font-size:15px;color:#14538a}
+.eval-more p{margin:8px 0 0;font-size:15px;line-height:1.85;color:#3b4c62;white-space:pre-wrap}@media(max-width:600px){.learning-dialog{padding:17px;max-height:92vh}.learning-overlay{padding:10px}.top-identity #student{font-size:16px}.task-section .task-section-title{font-size:23px}{.task-section .task-section-title{font-size:23px}.task-section #taskList,.task-card .task-content{font-size:18px}.task-card h3{font-size:21px}}</style></head><body>
+<header class="top"><div class="top-row"><strong>✦ ClassAI 学生学习中心</strong><div class="right"><span class="status" id="status">请先登录</span><button class="secondary hidden" id="changePassword">修改密码</button><button class="secondary hidden" id="logout">退出登录</button><button class="secondary" onclick="loadMyLearning()">我的学习成长</button></div></div><div class="top-identity hidden" id="topIdentity"><span id="student"></span><span id="course">正在读取课程…</span><span id="device"></span></div></header>
+<main class="wrap">
+<section class="login" id="loginPanel"><div class="panel"><h2>学生账号登录</h2><p class="hint">请使用老师分配的账号和密码。不要使用真实姓名作为账号，也不要向AI提供家庭住址、电话等个人信息。</p><div class="field"><label for="username">学生账号</label><input id="username" autocomplete="username" maxlength="64" placeholder="输入学生账号"></div><div class="field"><label for="password">密码</label><input id="password" type="password" autocomplete="current-password" placeholder="输入密码"></div><button id="loginBtn" style="width:100%">登录学习</button><p class="hint" id="loginError"></p></div></section>
+<section class="panel hidden" id="appPanel"><div class="controls" style="margin-top:4px"><label class="hint" for="mode">AI对话模式</label><select class="mode" id="mode"><option value="normal">普通问答</option><option value="guided">启发式引导</option></select><button class="secondary" id="newChat">新建对话</button></div><section class="panel task-section" style="margin:14px 0"><div class="controls"><strong class="task-section-title">本节课探究任务</strong><button class="secondary" id="refreshTasks">刷新任务</button></div><div id="taskList" style="margin-top:10px">正在加载任务…</div></section><section class="panel" style="margin:14px 0"><div class="controls"><strong>教师共享教学资料</strong><button class="secondary" id="refreshResources">刷新资料</button></div><div id="studentResourceList" class="hint" style="margin-top:10px">正在加载教学资料…</div></section><div class="chat" id="chat"><div class="msg ai">你好！先说说你已经知道什么、还想弄明白什么。我们一起探究！</div></div><textarea id="prompt" placeholder="输入你的问题，也可以选择图片让AI帮你观察分析。Enter发送，Shift+Enter换行"></textarea><div class="controls" style="margin-top:10px"><label class="secondary" for="chatImage" style="display:inline-flex;align-items:center;padding:10px 14px;border-radius:10px;cursor:pointer">添加图片</label><input id="chatImage" type="file" accept="image/jpeg,image/png,image/webp" aria-label="选择要发送给AI的图片" style="display:none;width:auto"><span class="hint" id="chatImageName">支持JPG、PNG、WebP，单张不超过5MB</span><button id="send">发送问题</button><span class="quota-inline" id="quota"></span></div><p class="hint">AI回答可能有错误。请结合教材、课堂资料或老师指导进行核实。</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let student=null,courseState=null,conversationId=null,busy=false,currentTaskId=null;
+/* 模型有时会带出 LaTeX / Markdown 记号，对话框是纯文本，直接显示就成了孩子眼里的“乱码”。
+   这里把常见记号翻译成纯文本符号（\pmod→(mod n)、\equiv→≡、\frac{a}{b}→a/b…），
+   认不出来的命令就干脆去掉反斜杠，保证不会出现一屏反斜杠。 */
+function plainMath(src){
+  if(typeof src!=='string'||!src){return src==null?'':src}
+  let t=src;
+  t=t.replace(/^[ \t]*(?:\\\[|\\\]|\$\$?)[ \t]*\r?\n/gm,'');  /* 独占一行的公式定界符连行一起去掉，别留空行 */
+  t=t.replace(/\\[\[\]()]/g,'').replace(/\s*\\begin\{[^{}]*\}/g,'').replace(/\\end\{[^{}]*\}\s*/g,'');
+  t=t.replace(/\$\$([\s\S]*?)\$\$/g,'$1').replace(/\$([^$\n]+)\$/g,'$1').replace(/\$\$/g,'');
+  t=t.replace(/\s*\\\\\s*/g,'\n');
+  t=t.replace(/\\(?:[dt]?frac)\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,(m,a,b)=>a+'/'+b);
+  t=t.replace(/\\sqrt\s*\[([^\]]*)\]\s*\{([^{}]*)\}/g,(m,n,v)=>'('+v+')的'+n+'次方根');
+  t=t.replace(/\\sqrt\s*\{([^{}]*)\}/g,'√($1)');
+  t=t.replace(/\\pmod\s*\{([^{}]*)\}/g,'(mod $1)').replace(/\\pmod\s+([0-9A-Za-z]+)/g,'(mod $1)');
+  t=t.replace(/\\(?:text|mathrm|mathbf|mathit|textbf|textrm|operatorname|mbox)\s*\{([^{}]*)\}/g,'$1');
+  t=t.replace(/\^\s*\{\s*\\circ\s*\}/g,'°');
+  const sup={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','+':'⁺','-':'⁻'};
+  t=t.replace(/\^\{([0-9n+\-]{1,2})\}/g,(m,c)=>[...c].map(ch=>sup[ch]||ch).join(''));
+  t=t.replace(/\^([0-9n])/g,(m,c)=>sup[c]||c);
+  t=t.replace(/\^\{([^{}]*)\}/g,'^($1)').replace(/_\{([^{}]*)\}/g,'_$1');
+  const sym={equiv:'≡',times:'×',div:'÷',pm:'±',mp:'∓',le:'≤',leq:'≤',ge:'≥',geq:'≥',ne:'≠',neq:'≠',
+    approx:'≈',cdot:'·',cdots:'…',ldots:'…',dots:'…',to:'→',rightarrow:'→',Rightarrow:'⇒',Leftrightarrow:'⇔',
+    infty:'∞',sum:'Σ',prod:'∏',in:'∈',emptyset:'∅',angle:'∠',degree:'°',circ:'°',because:'∵',therefore:'∴',
+    alpha:'α',beta:'β',gamma:'γ',theta:'θ',lambda:'λ',mu:'μ',pi:'π',Delta:'Δ',delta:'δ',sigma:'σ',
+    left:'',right:'',displaystyle:'',limits:'',quad:' ',qquad:'  ','%':'%','$':'$','&':'&','#':'#','_':'_',
+    '{':'{','}':'}','\\':'\n',',':' ',';':' ',':':' ','!':'',' ':' '};
+  t=t.replace(/\\([A-Za-z]+|.)/g,(m,n)=>Object.prototype.hasOwnProperty.call(sym,n)?sym[n]:n);
+  t=t.replace(/\*\*([^*\n]+)\*\*/g,'$1').replace(/__([^_\n]+)__/g,'$1').replace(/\*([^*\n]+)\*/g,'$1');
+  t=t.replace(/\s*```[a-zA-Z]*\s*\n?([\s\S]*?)\n?\s*```\s*/g,' $1 ');
+  t=t.replace(/`([^`\n]+)`/g,'$1');
+  t=t.replace(/^[ \t]*#{1,6}[ \t]*/gm,'').replace(/^[ \t]*[-*+][ \t]+/gm,'· ');
+  return t.replace(/[ \t]+$/gm,'').replace(/[ \t]{2,}/g,' ').replace(/\n{3,}/g,'\n\n').replace(/^\n+|\n+$/g,'');
+}
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=who==='ai'?plainMath(text):text;$('chat').appendChild(d);$('chat').scrollTop=$('chat').scrollHeight;return d}
+async function api(url,opts={}){const r=await fetch(url,{credentials:'same-origin',...opts});let j={};try{j=await r.json()}catch{}if(!r.ok)throw Error(j.detail||'请求失败');return j}
+async function enter(){student=(await api('/api/student/me')).student;$('loginPanel').classList.add('hidden');$('appPanel').classList.remove('hidden');$('logout').classList.remove('hidden');$('changePassword').classList.remove('hidden');$('student').textContent='学生：'+student.display_name+'（'+student.username+'）';$('topIdentity').classList.remove('hidden');$('status').textContent='已登录';await loadCourse();await loadTasks();await newConversation();if(typeof loadStudentResources==='function')loadStudentResources(false);startEvaluationWatch()}
+async function loadCourse(){try{const j=await api('/api/course/current');courseState=j;if(!j.active){$('course').textContent='当前没有进行中的课程';$('send').disabled=true;return}$('course').textContent=j.course.grade+' · '+j.course.name;$('device').textContent='设备 '+j.device_code;$('quota').textContent='已用 '+j.used+' / '+j.quota+' 次；剩余 '+j.remaining+' 次';$('send').disabled=j.remaining<=0}catch(e){$('course').textContent=e.message;$('send').disabled=true}}
+/* 评价按“分数 → 总评（直接展开）→ 五维度评价”展示：先知道多少分、整体什么水平，
+   再看每项拿了几分、哪里还要补。五维度批注只指出问题与方向，不写正确答案；
+   教师端批改时对照的参考答案也不会出现在这里。 */
+function renderEvaluation(t){
+  const box=document.createElement('section');box.className='eval-box';
+  const head=document.createElement('div');head.className='eval-score';
+  const label=document.createElement('span');label.className='eval-label';label.textContent='本次得分';head.appendChild(label);
+  if(t.score!==null&&t.score!==undefined){
+    const num=document.createElement('b');num.textContent=t.score;
+    const ratio=Math.max(0,Math.min(1,Number(t.score)/100));
+    num.style.color=ratio>=0.85?'#16a34a':ratio>=0.6?'#2563eb':'#d97706';
+    const unit=document.createElement('span');unit.className='eval-unit';unit.textContent='分（满分 100）';
+    head.append(num,unit);
+  }else{
+    const wait=document.createElement('b');wait.textContent='待评价';wait.style.fontSize='22px';wait.style.color='#64748b';head.appendChild(wait);
+  }
+  box.appendChild(head);
+  const summary=plainMath(t.feedback||t.summary||'');
+  if(summary){
+    const title=document.createElement('p');title.className='eval-title';title.textContent='总评';box.appendChild(title);
+    const sum=document.createElement('p');sum.className='eval-summary';sum.textContent=summary;
+    box.appendChild(sum);
+  }
+  const dims=Array.isArray(t.criteria)?t.criteria:[];
+  if(dims.length){
+    const title=document.createElement('p');title.className='eval-title';title.textContent='五维度评价';box.appendChild(title);
+    const list=document.createElement('div');list.className='eval-dims';
+    dims.forEach(d=>{
+      const item=document.createElement('div');
+      const row=document.createElement('div');row.className='eval-dim';
+      const name=document.createElement('span');name.className='eval-dim-name';name.textContent=d.name||'评价维度';
+      const bar=document.createElement('span');bar.className='eval-bar';
+      const weight=Number(d.weight)||0,part=Number(d.score)||0;
+      const share=weight>0?Math.max(0,Math.min(1,part/weight)):0;
+      const fill=document.createElement('i');
+      fill.style.width=Math.round(share*100)+'%';
+      fill.style.background=share>=0.85?'#16a34a':share>=0.6?'#2563eb':'#f59e0b';
+      bar.appendChild(fill);
+      const val=document.createElement('span');val.className='eval-dim-score';val.textContent=part+'/'+weight;
+      row.append(name,bar,val);item.appendChild(row);
+      if(d.comment){const c=document.createElement('p');c.className='eval-dim-comment';c.textContent=plainMath(d.comment);item.appendChild(c)}
+      list.appendChild(item);
+    });
+    box.appendChild(list);
+  }
+  // 具体改法已写在每个维度的批注里，不再单独列一份清单，避免同一件事说两遍。
+  return box;
+}
+async function loadTasks(){try{const j=await api('/api/student/tasks');const root=$('taskList');root.innerHTML='';if(!j.tasks.length){currentTaskId=null;root.textContent='老师暂未发布探究任务。';return}if(!currentTaskId||!j.tasks.some(t=>t.id===currentTaskId))currentTaskId=j.tasks[0].id;j.tasks.forEach(t=>{const card=document.createElement('article');card.className='task-card';const h=document.createElement('h3');h.textContent=t.title+(t.subject?' · '+t.subject:'');card.appendChild(h);if(t.learning_objectives){const o=document.createElement('p');o.className='task-content';o.textContent='学习目标：'+t.learning_objectives;card.appendChild(o)}if(t.worksheet_filename){const dl=document.createElement('a');dl.href='/api/student/tasks/'+t.id+'/worksheet';dl.textContent='下载教师发布的学习单：'+(t.worksheet_original_name||'点击下载');dl.setAttribute('download',t.worksheet_original_name||'学习单');dl.style.cssText='display:inline-block;padding:11px 15px;margin:8px 0;background:#e8f2ff;color:#14538a;border-radius:10px;font-weight:700;text-decoration:none';card.appendChild(dl)}const worksheetHint=document.createElement('p');worksheetHint.className='hint';worksheetHint.textContent='请下载学习单，填写完成后上传文件并提交（PDF、Word或Excel，最大20MB）。每份学习单最多提交3次。';card.appendChild(worksheetHint);const worksheetFile=document.createElement('input');worksheetFile.type='file';worksheetFile.accept='.pdf,.doc,.docx,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';worksheetFile.style.margin='8px 0';worksheetFile.setAttribute('aria-label','上传填写完成的学习单');card.appendChild(worksheetFile);if(t.submission_attachments?.length){const existing=document.createElement('p');existing.className='hint';const att=t.submission_attachments.find(x=>x.kind==='worksheet');existing.textContent=att?'已提交学习单：'+(att.original_name||att.name):'';if(existing.textContent)card.appendChild(existing)}const row=document.createElement('div');row.className='controls';const attempts=Number(t.submission_attempts||0);const submit=document.createElement('button');submit.textContent=attempts>=3?'提交次数已用完':(t.submission_id?'更新学习单':'上传并提交学习单');submit.disabled=attempts>=3;submit.onclick=async()=>{const wf=worksheetFile.files[0];if(!wf){alert('请先选择填写完成的学习单文件');return}const okExt=/\.(pdf|doc|docx|xls|xlsx)$/i.test(wf.name);if(!okExt||wf.size>20*1024*1024){alert('学习单仅支持PDF、Word或Excel文件，且不超过20MB');return}try{const fd=new FormData();fd.append('file',wf);await api('/api/student/tasks/'+t.id+'/submit-worksheet',{method:'POST',body:fd});alert('学习单上传并提交成功（第'+(attempts+1)+'次）');await loadTasks();}catch(e){alert(e.message)}};row.appendChild(submit);const st=document.createElement('span');st.className='hint';st.textContent='已提交 '+attempts+'/3 次 · '+(t.submission_status==='reviewed'?'教师已评价':t.submission_id?'可继续修改提交':'尚未提交');row.appendChild(st);card.appendChild(row);if((t.score!==null&&t.score!==undefined)||t.feedback){card.appendChild(renderEvaluation(t))}root.appendChild(card)})}catch(e){$('taskList').textContent=e.message}}
+$('refreshTasks').onclick=loadTasks;
+/* 学习单提交后学生常把页面停在原地等老师评价。每 12 秒轻量问一次“评价状态变了没”，
+   教师（重新）给出评价后自动重载一次任务列表，并提示一句；页面切到后台自动暂停。 */
+let evalWatchTimer=null,evalStamp='',evalLatestAt=0;
+function evalNotice(text){
+  let tip=document.getElementById('evalNotice');
+  if(!tip){tip=document.createElement('div');tip.id='evalNotice';tip.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9999;padding:10px 18px;border-radius:12px;background:#14538a;color:#fff;font-size:15px;box-shadow:0 8px 24px rgba(15,50,90,.28);transition:opacity .35s;opacity:1';document.body.appendChild(tip)}
+  tip.textContent=text;tip.style.opacity='1';
+  clearTimeout(tip._timer);tip._timer=setTimeout(()=>{tip.style.opacity='0'},3200);
+}
+async function pollEvaluationState(){
+  if(document.hidden)return;
+  try{
+    const j=await api('/api/student/evaluation-state');
+    const stamp=j.stamp||'none';
+    if(!evalStamp){evalStamp=stamp;evalLatestAt=Number(j.latest_eval_at||0);return}
+    if(stamp===evalStamp)return;
+    evalStamp=stamp;
+    const latest=Number(j.latest_eval_at||0),fresh=latest>evalLatestAt;
+    evalLatestAt=latest;
+    await loadTasks();
+    if(fresh)evalNotice('老师已更新评价，页面已自动刷新');
+  }catch(e){/* 轮询失败静默，等下一次 */}
+}
+function startEvaluationWatch(){
+  pollEvaluationState();
+  if(evalWatchTimer)return;
+  evalWatchTimer=setInterval(pollEvaluationState,12000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollEvaluationState()});
+}
+async function newConversation(taskId=currentTaskId){const mode=$('mode').value;const payload={mode};if(taskId)payload.task_id=taskId;const j=await api('/api/student/conversations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});conversationId=j.conversation_id;$('chat').innerHTML='';const taskLabel=taskId?'本节课探究任务':'本节课学习内容';add(mode==='guided'?'已开启'+taskLabel+'专属对话。请围绕任务中的问题提问，AI会结合学习目标引导你思考。':'已开启'+taskLabel+'专属对话。你可以直接提出问题。','ai')}
+$('loginBtn').onclick=async()=>{ $('loginError').textContent='';$('loginBtn').disabled=true;try{await api('/api/student/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('username').value.trim(),password:$('password').value})});$('password').value='';await enter()}catch(e){$('loginError').textContent=e.message}finally{$('loginBtn').disabled=false}};
+$('password').onkeydown=e=>{if(e.key==='Enter')$('loginBtn').click()};$('username').onkeydown=e=>{if(e.key==='Enter')$('password').focus()};
+$('logout').onclick=async()=>{try{await api('/api/student/logout',{method:'POST'})}finally{location.reload()}};
+$('changePassword').onclick=async()=>{const oldp=prompt('请输入当前密码');if(oldp===null)return;const newp=prompt('请输入新密码（至少6位）');if(newp===null)return;try{await api('/api/student/change-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({old_password:oldp,new_password:newp})});alert('密码修改成功')}catch(e){alert(e.message)}};
+$('mode').onchange=async()=>{if(courseState?.active)await newConversation()};
+$('newChat').onclick=()=>newConversation().catch(e=>alert(e.message));
+function fileToDataUrl(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('图片读取失败'));reader.readAsDataURL(file)})}
+$('chatImage').onchange=()=>{$('chatImageName').textContent=$('chatImage').files[0]?$('chatImage').files[0].name:'支持JPG、PNG、WebP，单张不超过5MB'};
+$('send').onclick=async()=>{if(busy)return;const text=$('prompt').value.trim();const imageFile=$('chatImage').files[0];if(!text&&!imageFile){alert('请输入问题或选择一张图片');return}if(imageFile&&(!['image/jpeg','image/png','image/webp'].includes(imageFile.type)||imageFile.size>5*1024*1024)){alert('图片仅支持JPG、PNG、WebP，且单张不超过5MB');return}if(!courseState?.active){alert('当前没有进行中的课程');return}busy=true;$('send').disabled=true;const userBubble=add(text||'请帮我观察这张图片。','user');if(imageFile){const preview=document.createElement('img');preview.src=URL.createObjectURL(imageFile);preview.alt='学生发送的图片';preview.style.cssText='display:block;max-width:220px;max-height:180px;margin-top:8px;border-radius:10px';userBubble.appendChild(preview)}const bubble=add('正在思考…','ai');$('prompt').value='';try{let content=text;if(imageFile){const dataUrl=await fileToDataUrl(imageFile);content=[];if(text)content.push({type:'text',text});content.push({type:'image_url',image_url:{url:dataUrl}})}const r=await fetch('/api/chat/stream',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({conversation_id:conversationId,mode:$('mode').value,content})});if(!r.ok){let j={};try{j=await r.json()}catch{}throw Error(j.detail||'请求失败')}const reader=r.body.getReader(),decoder=new TextDecoder();let buf='',answer='';while(true){const {value,done}=await reader.read();if(done)break;buf+=decoder.decode(value,{stream:true});const chunks=buf.split('\n\n');buf=chunks.pop();for(const chunk of chunks){if(!chunk.startsWith('data:'))continue;const data=chunk.slice(5).trim();if(data==='[DONE]')continue;const j=JSON.parse(data);if(j.error)throw Error(j.error);if(j.meta?.conversation_id)conversationId=j.meta.conversation_id;const delta=j.choices?.[0]?.delta?.content;if(typeof delta==='string'){answer+=delta;bubble.textContent=plainMath(answer)||'…';$('chat').scrollTop=$('chat').scrollHeight}}}if(!answer)bubble.textContent='没有收到回答，请稍后重试。';$('chatImage').value='';$('chatImageName').textContent='支持JPG、PNG、WebP，单张不超过5MB';await loadCourse()}catch(e){bubble.textContent='提示：'+e.message}finally{busy=false;$('send').disabled=!(courseState?.active)||courseState.remaining<=0}};
+$('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}};
+(async()=>{try{await enter()}catch(e){$('status').textContent='请先登录';$('loginPanel').classList.remove('hidden')}})();
+</script><div id="myLearningOverlay" class="learning-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="learningTitle" onclick="if(event.target===this)closeMyLearning()"><section id="myLearningPanel" class="learning-dialog"><div class="learning-head"><h2 id="learningTitle">我的学习成长</h2><button type="button" class="secondary" onclick="closeMyLearning()" aria-label="关闭学习成长">关闭 ×</button></div><div id="myLearningStats" class="learning-stats"></div><h3>我的探究作品</h3><div id="myLearningTasks"></div></section></div><script>function closeMyLearning(){document.getElementById('myLearningOverlay').classList.add('hidden')}document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMyLearning()});async function loadMyLearning(){try{const r=await fetch('/api/student/learning-profile?days=90',{credentials:'same-origin'});const j=await r.json();if(!r.ok)throw Error(j.detail||'加载失败');const s=j.activity;const overlay=document.getElementById('myLearningOverlay');overlay.classList.remove('hidden');const stats=document.getElementById('myLearningStats');stats.innerHTML='';[['AI对话',s.conversations],['我的提问',s.student_messages],['作品提交',s.submissions],['已评价',s.reviewed],['平均分',s.average_score??'—']].forEach(([label,value])=>{const item=document.createElement('div');item.className='learning-stat';const small=document.createElement('small');small.textContent=label;const strong=document.createElement('strong');strong.textContent=value;item.append(small,strong);stats.appendChild(item)});const tasks=document.getElementById('myLearningTasks');tasks.innerHTML='';if(!j.tasks.length){tasks.textContent='暂时还没有作品记录。'}else{j.tasks.forEach(t=>{const item=document.createElement('p');const title=document.createElement('b');title.textContent=t.title||'探究任务';item.appendChild(title);item.append(' · '+(t.score??'待评价')+' · '+plainMath(t.feedback||''));tasks.appendChild(item)})}}catch(e){alert(e.message)}}</script>
+</body></html>
+
+<script>
+async function loadStudentResources(manual){
+  const root=document.getElementById('studentResourceList');
+  const btn=document.getElementById('refreshResources');
+  if(!root) return;
+  if(btn){btn.disabled=true;btn.textContent='刷新中…'}
+  if(!root.dataset.loaded) root.textContent='正在加载教学资料…';
+  try{
+    const r=await fetch('/api/student/resources',{credentials:'same-origin',cache:'no-store'});
+    let j={};
+    try{j=await r.json()}catch(e){}
+    if(!r.ok) throw Error(j.detail||('加载失败（HTTP '+r.status+'）'));
+    const list=j.resources||[];
+    root.innerHTML='';
+    root.dataset.loaded='1';
+    if(!list.length){
+      const none=document.createElement('p');
+      none.style.margin='0';
+      none.textContent='老师暂未发布教学资料。';
+      root.appendChild(none);
+    }else{
+      list.forEach(x=>{
+        const box=document.createElement('div');
+        box.style.cssText='padding:9px 0;border-bottom:1px solid #e5eaf0';
+        const title=document.createElement('strong');
+        title.textContent=x.title;
+        box.appendChild(title);
+        const meta=document.createElement('p');
+        meta.style.margin='2px 0';
+        meta.textContent=[x.subject,x.grade,x.unit_name,x.description].filter(Boolean).join(' · ');
+        box.appendChild(meta);
+        const a=document.createElement('a');
+        a.href='/api/student/resources/'+x.id+'/download';
+        a.textContent='下载资料（'+x.original_name+'）';
+        a.style.color='#1769aa';
+        box.appendChild(a);
+        root.appendChild(box);
+      });
+    }
+    const stamp=document.createElement('p');
+    stamp.className='hint';
+    stamp.style.margin='8px 0 0';
+    stamp.textContent='共 '+list.length+' 份资料 · 更新于 '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
+    root.appendChild(stamp);
+  }catch(e){
+    root.dataset.loaded='1';
+    root.textContent='资料加载失败：'+((e&&e.message)||'未知错误')+'。请检查网络或稍后点击“刷新资料”重试。';
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent='刷新资料'}
+  }
+}
+const resourceRefreshBtn=document.getElementById('refreshResources');
+if(resourceRefreshBtn) resourceRefreshBtn.addEventListener('click',()=>loadStudentResources(true));
+// Load as soon as a session is present (page reload with an existing cookie),
+// otherwise wait for the login flow to mark the status as 已登录.
+(function waitForLogin(remaining){
+  const st=document.getElementById('status');
+  if(st&&st.textContent==='已登录'){loadStudentResources(false);return}
+  if(remaining>0) setTimeout(()=>waitForLogin(remaining-1),400);
+})(30);
+</script>
