@@ -1,0 +1,38 @@
+# ---- Secrets & local environment ----
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# ---- Runtime data (local database, uploads, logs, backups) ----
+data/*
+!data/README.txt
+backups/
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.log
+
+# ---- Python caches ----
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~

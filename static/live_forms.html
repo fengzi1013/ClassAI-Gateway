@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#173b68"/>
+<title>班级在线表单实时可视化 · ClassAI</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#f3f6fa;color:#172337;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;-webkit-text-size-adjust:100%}
+.h5-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(120deg,#173b68,#1769aa);color:#fff;box-shadow:0 4px 14px #173b6826}
+.h5-top h1{flex:1;min-width:0;margin:0;font-size:17px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h5-top a{flex:0 0 auto;color:#fff;text-decoration:none;font-size:12.5px;background:#ffffff26;border:1px solid #ffffff40;padding:6px 11px;border-radius:99px;white-space:nowrap}
+.h5-top a:active{background:#ffffff3d}
+.h5-wrap{max-width:1180px;margin:16px auto;padding:0 14px 40px}
+.card{background:#fff;border:1px solid #e1e8f0;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 5px 20px #132d4b0a}
+.card h2{margin:0 0 8px;font-size:18px;color:#173b68}
+.page-heading{margin:2px 0 12px}
+.page-heading h1{font-size:21px;margin:0 0 4px;color:#173b68}
+.page-heading p{margin:0}
+.muted{color:#64748b;font-size:13px}
+button{padding:9px 14px;border:0;border-radius:9px;background:#1769aa;color:#fff;cursor:pointer;font:inherit}
+button.secondary{background:#eaf1f8;color:#1e3a5f}
+button:disabled{opacity:.6;cursor:default}
+select,input{font:inherit}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #e8eef5;font-size:13px;vertical-align:top}
+th{color:#40536b;font-size:12.5px;white-space:nowrap}
+.hidden{display:none!important}
+.btn-link{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:9px;background:#1769aa;color:#fff;text-decoration:none;font-size:14px}
+/* ---- 班级在线表单实时可视化 ---- */
+.live-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.live-toolbar label{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:650;color:#40536b;margin:0}
+.live-toolbar select{min-width:190px;max-width:360px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff;color:#172337}
+.live-toolbar .live-auto input{width:15px;height:15px;min-width:0;padding:0;margin:0;accent-color:#1769aa}
+.live-live-dot{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#0d7a4d;background:#e4f7ee;border:1px solid #b2e6cd;padding:2px 8px;border-radius:99px;letter-spacing:.5px}
+.live-live-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:#16a36a;box-shadow:0 0 0 0 #16a36a66;animation:livePulse 1.6s infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 #16a36a66}70%{box-shadow:0 0 0 7px #16a36a00}100%{box-shadow:0 0 0 0 #16a36a00}}
+.live-hero{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center}
+.live-ring{display:flex;justify-content:center}
+.live-ring svg{filter:drop-shadow(0 8px 18px #1769aa22)}
+.live-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
+.live-kpi{border-radius:12px;padding:11px 13px;border:1px solid #e0e9f3;background:#f8fbff;position:relative;overflow:hidden}
+.live-kpi small{display:block;font-size:12px;color:#64748b;margin-bottom:5px}
+.live-kpi b{display:block;font-size:22px;line-height:1.15;color:#173b68;font-variant-numeric:tabular-nums}
+.live-kpi.green{background:linear-gradient(135deg,#ecfdf5,#f7fffb);border-color:#c7eedc}
+.live-kpi.green b{color:#0d7a4d}
+.live-kpi.amber{background:linear-gradient(135deg,#fff8e8,#fffdf7);border-color:#f5e1b5}
+.live-kpi.amber b{color:#b45309}
+.live-kpi.blue{background:linear-gradient(135deg,#eef6ff,#f9fcff);border-color:#cfe2f7}
+.live-kpi.purple{background:linear-gradient(135deg,#f5f0ff,#fbf9ff);border-color:#ddd0f5}
+.live-kpi.purple b{color:#6d3fc0}
+.live-kpi.cyan{background:linear-gradient(135deg,#ecfbfc,#f8feff);border-color:#c4ecef}
+.live-kpi.cyan b{color:#0e7490}
+.live-kpi.gray b{font-size:17px;padding-top:4px}
+.live-class-chips{display:none;gap:8px;flex-wrap:wrap}
+.live-class-chip{border:1px solid #d9e4f0;background:#f8fbff;border-radius:11px;padding:8px 12px;cursor:pointer;font:inherit;color:#26374b;text-align:left;min-width:120px}
+.live-class-chip:hover{border-color:#9cc4e8;background:#f1f8ff}
+.live-class-chip.active{border-color:#1769aa;background:#e8f2fc;box-shadow:0 0 0 2px #1769aa22}
+.live-class-chip b{display:block;font-size:13.5px;color:#173b68}
+.live-class-chip span{display:block;font-size:12px;color:#64748b;margin-top:2px}
+.live-class-chip i{display:block;height:5px;border-radius:99px;background:#e2ebf5;margin-top:6px;overflow:hidden}
+.live-class-chip i em{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1769aa,#34c38f)}
+.live-two-col{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+.live-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.live-card-head h3{margin:0;font-size:16px;color:#173b68}
+.roster-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:8px}
+.roster-chip{border-radius:11px;padding:9px 11px;border:1px solid #e3ebf4;background:#f8fafc;position:relative;line-height:1.45}
+.roster-chip .rc-name{font-size:13.5px;font-weight:750;color:#24364b;display:flex;align-items:center;gap:6px}
+.roster-chip .rc-dot{width:8px;height:8px;border-radius:50%;background:#cbd5e1;flex:0 0 8px}
+.roster-chip .rc-meta{font-size:11.5px;color:#7b8ba0;margin-top:2px}
+.roster-chip .rc-state{font-size:11.5px;margin-top:4px;font-weight:650}
+.roster-chip.submitted{background:linear-gradient(135deg,#f0fdf6,#f9fffc);border-color:#b7e8cf}
+.roster-chip.submitted .rc-dot{background:#16a36a;box-shadow:0 0 0 3px #16a36a22}
+.roster-chip.submitted .rc-state{color:#0d7a4d}
+.roster-chip.pending{background:#fffdf8;border-color:#f0e2c4}
+.roster-chip.pending .rc-dot{background:#e5a83a}
+.roster-chip.pending .rc-state{color:#a16207}
+.live-feed{display:grid;gap:8px;max-height:360px;overflow:auto}
+.live-feed-item{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:center;padding:8px 10px;border:1px solid #e6edf5;border-radius:10px;background:#fbfdff}
+.live-feed-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#1769aa,#4c9fe0);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.live-feed-item b{font-size:13px;color:#24364b}
+.live-feed-item small{display:block;color:#7b8ba0;font-size:11.5px}
+.live-feed-time{font-size:11.5px;color:#64748b;white-space:nowrap;font-variant-numeric:tabular-nums}
+.live-q-card{border:1px solid #e2eaf3;border-radius:13px;padding:14px 16px;margin-top:12px;background:#fcfdff}
+.live-q-card:first-child{margin-top:0}
+.live-q-head{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap;margin-bottom:10px}
+.live-q-num{background:#e8f2fc;color:#145b96;font-size:12px;font-weight:800;border-radius:8px;padding:3px 8px;white-space:nowrap}
+.live-q-title{font-size:14.5px;font-weight:700;color:#1e3248;flex:1 1 260px;line-height:1.55}
+.live-q-tag{font-size:11.5px;color:#64748b;background:#f0f4f9;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.live-q-answered{font-size:12px;color:#145b96;font-weight:700;white-space:nowrap}
+.live-opt-row{display:grid;grid-template-columns:minmax(90px,180px) minmax(80px,1fr) auto;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.live-opt-label{color:#33465e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live-opt-track{height:16px;border-radius:8px;background:#e9f0f8;overflow:hidden}
+.live-opt-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,#1769aa,#4fb6e8);min-width:2px;transition:width .5s ease}
+.live-opt-row.top .live-opt-fill{background:linear-gradient(90deg,#0f7a6c,#3ec9a7)}
+.live-opt-val{font-size:12.5px;color:#475569;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.live-opt-val b{color:#145b96}
+.live-text-resp{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px;margin-top:8px;max-height:320px;overflow:auto}
+.live-text-item{border:1px solid #e4ecf4;background:#fff;border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.65}
+.live-text-item b{color:#173b68;font-size:13px}
+.live-text-item small{color:#94a3b8;font-size:11.5px;margin-left:5px}
+.live-text-item p{margin:4px 0 0;color:#33465e;white-space:pre-wrap;overflow-wrap:anywhere}
+.live-empty{padding:26px 12px;text-align:center;color:#7b8ba0;font-size:14px;line-height:1.8}
+.live-sub-table td{vertical-align:top}
+.live-sub-table details summary{cursor:pointer;color:#145b96;font-size:13px}
+.live-sub-table .qa-line{font-size:12.5px;line-height:1.7;color:#33465e;margin:4px 0}
+.live-sub-table .qa-line b{color:#173b68}
+.live-answer-chip{display:inline-block;background:#f1f6fc;border:1px solid #dbe7f4;color:#33465e;border-radius:7px;padding:3px 7px;margin:2px 4px 2px 0;font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+@media(max-width:900px){.live-two-col{grid-template-columns:1fr}.live-hero{grid-template-columns:1fr}.live-ring{justify-content:flex-start}}
+@media(max-width:620px){.live-opt-row{grid-template-columns:1fr;gap:4px}.live-opt-val{text-align:left}}
+
+@media(max-width:640px){
+  .h5-wrap{margin:10px auto;padding:0 10px 30px}
+  .card{padding:12px;border-radius:12px}
+  .page-heading h1{font-size:19px}
+  .live-toolbar{gap:9px}
+  .live-toolbar label{flex:1 1 100%}
+  .live-toolbar select{flex:1;min-width:0;max-width:100%;width:100%}
+  .live-opt-row{grid-template-columns:1fr;gap:4px}
+  .live-opt-val{text-align:left}
+}
+</style></head>
+<body>
+<header class="h5-top"><h1>班级在线表单实时可视化</h1><a href="/admin">返回教师端</a></header>
+<main class="h5-wrap">
+<section class="card hidden" id="authCard"><h2>需要教师登录</h2><p class="muted">实时可视化需使用教师账号登录后查看。请先登录教师端，再重新打开本页面。</p><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px"><a class="btn-link" href="/admin">前往教师端登录</a><button class="secondary" type="button" onclick="loadLiveForms()">我已登录，重试</button></div></section>
+<div id="livePage">
+<div class="page-heading"><h1>班级在线表单实时可视化</h1><p class="muted">实时查看班级表单填写状态、逐题结果分布和最新提交动态</p></div>
+<section class="card"><div class="live-toolbar">
+<label>在线表单 <select id="liveFormSelect" onchange="loadLiveFormData(true)"><option value="">加载中…</option></select></label>
+<label>班级筛选 <select id="liveClassSelect" onchange="loadLiveFormData(true)"><option value="">全部班级</option></select></label>
+<button class="secondary" type="button" onclick="loadLiveFormData(true)">立即刷新</button>
+<label class="live-auto"><input type="checkbox" id="liveAutoRefresh" checked onchange="syncLiveTimer()"/> 自动实时刷新（每3秒）</label>
+<span class="muted" id="liveUpdatedAt"></span>
+</div><p class="muted" id="liveFormMeta" style="margin:10px 0 0">请选择一份已配置交互式学习单的资源。</p></section>
+<div id="liveDash">
+<section class="card" id="liveSummaryCard"><div class="live-hero"><div class="live-ring" id="liveRing"></div><div style="min-width:0;flex:1"><h2 style="margin:0 0 10px" id="liveTitle">实时填写概览</h2><div class="live-summary-grid" id="liveSummary"></div><div class="live-class-chips" id="liveClassChips" style="margin-top:14px"></div></div></div></section>
+<div class="live-two-col">
+<section class="card"><div class="live-card-head"><h3>填写进度（实时）</h3><span class="live-live-dot">LIVE</span></div><div id="liveRoster" class="roster-grid"></div></section>
+<section class="card"><div class="live-card-head"><h3>最新提交动态</h3><span class="muted" id="liveFeedCount"></span></div><div id="liveFeed" class="live-feed"></div></section>
+</div>
+<section class="card"><div class="live-card-head"><h3>逐题结果可视化</h3><span class="muted" id="liveQuestionCount"></span></div><div id="liveQuestions"></div></section>
+<section class="card"><div class="live-card-head"><h3>提交明细</h3><span class="muted" id="liveSubmissionCount"></span></div><div id="liveSubmissions" style="overflow:auto"></div></section>
+</div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+async function api(url,opt={}){const isForm=typeof FormData!=='undefined'&&opt.body instanceof FormData;const headers={...(opt.headers||{})};if(!isForm&&!headers['Content-Type'])headers['Content-Type']='application/json';const r=await fetch(url,{...opt,headers});const j=await r.json().catch(()=>({}));if(!r.ok){const err=Error(j.detail||'请求失败');err.status=r.status;throw err}return j}
+function showLiveAuth(){stopLiveTimer();$('authCard').classList.remove('hidden');$('livePage').classList.add('hidden')}
+function showLivePage(){$('authCard').classList.add('hidden');$('livePage').classList.remove('hidden')}
+/* ---------- 班级在线表单实时可视化 ---------- */
+let liveData=null,liveTimer=null;
+function stopLiveTimer(){if(liveTimer){clearInterval(liveTimer);liveTimer=null}}
+function syncLiveTimer(){stopLiveTimer();const box=$('liveAutoRefresh');if(!box||!box.checked)return;liveTimer=setInterval(()=>{if(!document.hidden)loadLiveFormData(false)},3000)}
+function liveFmtTime(ts){if(!ts)return '—';const d=new Date(ts*1000),p=n=>String(n).padStart(2,'0');return p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
+function liveFmtClock(ts){if(!ts)return '—';const d=new Date(ts*1000),p=n=>String(n).padStart(2,'0');return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
+function liveEl(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined&&text!==null)el.textContent=text;return el}
+function renderLiveEmpty(msg){
+  const meta=$('liveFormMeta');if(meta)meta.textContent=msg||'暂无可可视化的在线表单。请先到“AI教学资源库”上传 HTML 交互式学习单，或为教学资料用 AI 生成学习单。';
+  if($('liveTitle'))$('liveTitle').textContent='实时填写概览';
+  if($('liveRing'))$('liveRing').innerHTML='';
+  if($('liveSummary'))$('liveSummary').innerHTML='';
+  if($('liveClassChips'))$('liveClassChips').innerHTML='';
+  ['liveRoster','liveFeed','liveQuestions','liveSubmissions'].forEach(id=>{const el=$(id);if(el)el.innerHTML='<div class="live-empty">'+(msg||'暂无数据')+'</div>'});
+  if($('liveUpdatedAt'))$('liveUpdatedAt').textContent='';
+  ['liveFeedCount','liveQuestionCount','liveSubmissionCount'].forEach(id=>{const el=$(id);if(el)el.textContent=''});
+}
+async function loadLiveForms(){
+  const sel=$('liveFormSelect');if(!sel)return;
+  const keep=sel.value;
+  try{
+    const j=await api('/api/admin/forms');const forms=j.forms||[];
+    sel.innerHTML='';
+    if(!forms.length){sel.innerHTML='<option value="">暂无在线表单</option>';liveData=null;renderLiveEmpty();return}
+    forms.forEach(f=>{const o=document.createElement('option');o.value=f.id;o.textContent=f.title+(f.subject?' · '+f.subject:'')+'（已收 '+(f.submission_count||0)+' 份'+(f.status==='published'?' · 已发布':' · 未发布')+'）';sel.appendChild(o)});
+    if(keep&&forms.some(f=>String(f.id)===String(keep))&&!$('liveClassSelect').value)sel.value=keep;
+    await loadLiveFormData(true);
+    syncLiveTimer();
+  }catch(e){if(e.status===401||e.status===403){showLiveAuth();return}sel.innerHTML='<option value="">加载失败</option>';renderLiveEmpty('加载在线表单失败：'+e.message)}
+}
+async function loadLiveFormData(force){
+  const sel=$('liveFormSelect');const id=sel?sel.value:'';
+  if(!id){renderLiveEmpty();return}
+  const clsSel=$('liveClassSelect');const cls=clsSel?clsSel.value:'';
+  try{
+    const j=await api('/api/admin/forms/'+id+'/live'+(cls?('?class_name='+encodeURIComponent(cls)):''));
+    const stamp=$('liveUpdatedAt');
+    if(stamp)stamp.textContent='更新于 '+liveFmtClock(j.server_time||Math.floor(Date.now()/1000));
+    if(!force&&liveData&&liveData.revision===j.revision&&(liveData.filter||{}).class_name===(j.filter||{}).class_name)return;
+    liveData=j;
+    renderLiveDashboard(j);
+  }catch(e){renderLiveEmpty('实时数据加载失败：'+e.message)}
+}
+function renderLiveDashboard(j){
+  const f=j.form||{},sm=j.summary||{};
+  $('liveFormMeta').textContent='表单：'+f.title+' · '+(f.resource_kind==='html_worksheet'?'HTML 交互式学习单':'AI 生成学习单')+' · '+(f.status==='published'?'已发布':'未发布')+' · '+f.field_count+' 个作答项 · 统计范围：所有已启用学生账号';
+  $('liveTitle').textContent=f.title||'实时填写概览';
+  const rate=Number(sm.rate||0),r=46,circ=2*Math.PI*r,off=circ*(1-Math.min(100,rate)/100);
+  $('liveRing').innerHTML='<svg viewBox="0 0 120 120" width="136" height="136" role="img" aria-label="提交率 '+rate+'%"><defs><linearGradient id="liveGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1769aa"/><stop offset="1" stop-color="#34c38f"/></linearGradient></defs><circle cx="60" cy="60" r="'+r+'" fill="none" stroke="#e6eef7" stroke-width="12"/><circle cx="60" cy="60" r="'+r+'" fill="none" stroke="url(#liveGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .6s ease"/><text x="60" y="56" text-anchor="middle" dominant-baseline="middle" font-size="25" font-weight="800" fill="#173b68">'+rate+'%</text><text x="60" y="78" text-anchor="middle" font-size="11" fill="#7b8ba0">已提交 '+sm.submitted+'/'+sm.total+'</text></svg>';
+  const kpis=[['已提交',sm.submitted+' 人','green'],['未提交',sm.pending+' 人','amber'],['应交人数',sm.total+' 人','blue'],['平均填答',sm.avg_answered+' 项','purple'],['累计提交次数',sm.attempts_total+' 次','cyan'],['最近提交',sm.last_submitted_at?liveFmtTime(sm.last_submitted_at):'暂无','gray']];
+  const sum=$('liveSummary');sum.innerHTML='';
+  kpis.forEach(k=>{const box=liveEl('div','live-kpi '+k[2]);box.appendChild(liveEl('small','',k[0]));box.appendChild(liveEl('b','',k[1]));sum.appendChild(box)});
+  // 班级筛选与班级实时进度
+  const clsSel=$('liveClassSelect');const cur=(j.filter||{}).class_name||'';
+  clsSel.innerHTML='';
+  const allOpt=document.createElement('option');allOpt.value='';allOpt.textContent='全部班级（'+j.classes.reduce((a,c)=>a+c.total,0)+' 人）';clsSel.appendChild(allOpt);
+  (j.classes||[]).forEach(c=>{const o=document.createElement('option');o.value=c.name;o.textContent=c.name+'（'+c.submitted+'/'+c.total+'）';clsSel.appendChild(o)});
+  if(cur&&[...clsSel.options].some(o=>o.value===cur))clsSel.value=cur;
+  const chips=$('liveClassChips');chips.innerHTML='';
+  (j.classes||[]).forEach(c=>{const btn=document.createElement('button');btn.type='button';btn.className='live-class-chip'+(cur===c.name?' active':'');btn.appendChild(liveEl('b','',c.name));btn.appendChild(liveEl('span','','已交 '+c.submitted+' / '+c.total+' 人 · '+c.rate+'%'));const bar=document.createElement('i');const em=document.createElement('em');em.style.width=Math.max(0,Math.min(100,c.rate))+'%';bar.appendChild(em);btn.appendChild(bar);btn.onclick=()=>{clsSel.value=cur===c.name?'':c.name;loadLiveFormData(true)};chips.appendChild(btn)});
+  // 填写进度名单
+  const roster=$('liveRoster');roster.innerHTML='';
+  const rosterList=j.roster||[];
+  if(!rosterList.length){roster.innerHTML='<div class="live-empty">当前筛选范围内没有已启用学生账号。</div>'}
+  rosterList.forEach(s=>{const chip=liveEl('div','roster-chip '+(s.submitted?'submitted':'pending'));const nm=liveEl('div','rc-name');nm.appendChild(liveEl('span','rc-dot'));nm.appendChild(liveEl('span','',s.display_name||s.username));chip.appendChild(nm);chip.appendChild(liveEl('div','rc-meta',(s.class_name||'未分班')+(s.student_no?' · '+s.student_no:'')));chip.appendChild(liveEl('div','rc-state',s.submitted?('已提交 '+liveFmtClock(s.submitted_at)+' · '+s.answered+' 项'):'未填写'));chip.title=s.username;roster.appendChild(chip)});
+  // 最新提交动态
+  const feed=$('liveFeed');feed.innerHTML='';const subs=j.submissions||[];
+  const recent=subs.slice(0,9);
+  $('liveFeedCount').textContent='共 '+subs.length+' 份提交';
+  if(!recent.length){feed.innerHTML='<div class="live-empty">还没有学生提交。学生提交后会实时出现在这里。</div>'}
+  recent.forEach(s=>{const item=liveEl('div','live-feed-item');const av=liveEl('div','live-feed-avatar',(s.display_name||s.username||'?').slice(0,1));item.appendChild(av);const mid=liveEl('div','');mid.appendChild(liveEl('b','',s.display_name||s.username));mid.appendChild(liveEl('small','',(s.class_name||'未分班')+' · 完成 '+s.answered+' 项'+(s.attempts>1?' · 第 '+s.attempts+' 次提交':'')));item.appendChild(mid);item.appendChild(liveEl('span','live-feed-time',liveFmtTime(s.submitted_at)));feed.appendChild(item)});
+  // 逐题结果可视化
+  const qBox=$('liveQuestions');qBox.innerHTML='';const qs=j.questions||[];
+  $('liveQuestionCount').textContent=qs.length?('共 '+qs.length+' 题'):'';
+  if(!qs.length){qBox.innerHTML='<div class="live-empty">这份学习单里暂无可统计的题目光标，请检查 HTML 中是否包含带 name 的表单控件。</div>'}
+  const typeNames={radio:'单选题',checkbox:'多选题',select:'下拉选择',range:'评分题',text:'填空题',textarea:'简答题'};
+  qs.forEach((q,idx)=>{
+    const card=liveEl('div','live-q-card');
+    const head=liveEl('div','live-q-head');
+    head.appendChild(liveEl('span','live-q-num','第 '+(idx+1)+' 题'));
+    head.appendChild(liveEl('span','live-q-title',q.label||q.name));
+    head.appendChild(liveEl('span','live-q-tag',typeNames[q.type]||q.type||'问答'));
+    if(q.type==='range'&&q.average!==null&&q.average!==undefined)head.appendChild(liveEl('span','live-q-answered','平均 '+q.average+' 分'));
+    head.appendChild(liveEl('span','live-q-answered','已答 '+q.answered+' 人'));
+    card.appendChild(head);
+    if(q.options&&q.options.length){
+      const maxCount=Math.max(1,...q.options.map(o=>Number(o.count)||0));
+      q.options.forEach(o=>{
+        const row=liveEl('div','live-opt-row'+(o.count>0&&o.count===maxCount?' top':''));
+        row.appendChild(liveEl('span','live-opt-label',o.label||o.value));
+        const track=liveEl('span','live-opt-track');const fill=liveEl('i','live-opt-fill');fill.style.width=(Number(o.count)>0?Math.max(4,Math.round((Number(o.count)/maxCount)*100)):0)+'%';track.appendChild(fill);row.appendChild(track);
+        const val=liveEl('span','live-opt-val');const strong=document.createElement('b');strong.textContent=o.count+' 人';val.appendChild(strong);val.appendChild(document.createTextNode(' · '+o.percent+'%'));row.appendChild(val);
+        card.appendChild(row);
+      });
+    }else{
+      const rs=q.responses||[];
+      if(!rs.length){card.appendChild(liveEl('div','live-empty','暂无学生作答'));
+      }else{
+        const wrap=liveEl('div','live-text-resp');
+        rs.slice(0,80).forEach(r=>{const it=liveEl('div','live-text-item');const b=liveEl('b','',r.display_name||'学生');it.appendChild(b);it.appendChild(liveEl('small','',(r.class_name||'')+(r.student_no?' · '+r.student_no:'')));it.appendChild(liveEl('p','',r.value||''));wrap.appendChild(it)});
+        card.appendChild(wrap);
+        if(rs.length>80)card.appendChild(liveEl('div','muted','仅展示前 80 条作答，共 '+rs.length+' 条'));
+      }
+    }
+    qBox.appendChild(card);
+  });
+  // 提交明细
+  const subBox=$('liveSubmissions');subBox.innerHTML='';
+  $('liveSubmissionCount').textContent=subs.length?('共 '+subs.length+' 条 · 每次重新提交会覆盖原记录并累计次数'):'';
+  if(!subs.length){subBox.innerHTML='<div class="live-empty">还没有学生提交记录。</div>';return}
+  const table=document.createElement('table');table.className='live-sub-table';
+  const thead=document.createElement('thead');thead.innerHTML='<tr><th>学生</th><th>班级 / 学号</th><th>提交时间</th><th>次数</th><th>作答数</th><th>作答详情</th></tr>';table.appendChild(thead);
+  const tbody=document.createElement('tbody');
+  subs.forEach(s=>{
+    const tr=document.createElement('tr');
+    const tdName=document.createElement('td');tdName.appendChild(liveEl('b','',s.display_name||s.username));const un=liveEl('div','muted',s.username);tdName.appendChild(un);tr.appendChild(tdName);
+    const tdCls=document.createElement('td');tdCls.textContent=(s.class_name||'未分班')+(s.student_no?' / '+s.student_no:'');tr.appendChild(tdCls);
+    const tdTime=document.createElement('td');tdTime.textContent=liveFmtTime(s.submitted_at);tr.appendChild(tdTime);
+    const tdAtt=document.createElement('td');tdAtt.textContent='第 '+s.attempts+' 次';tr.appendChild(tdAtt);
+    const tdCnt=document.createElement('td');tdCnt.textContent=s.answered+' 项';tr.appendChild(tdCnt);
+    const tdDet=document.createElement('td');
+    const det=document.createElement('details');
+    const smry=document.createElement('summary');smry.textContent='查看 '+s.answers.length+' 条作答';det.appendChild(smry);
+    (s.answers||[]).forEach(a=>{const line=liveEl('div','qa-line');const b=document.createElement('b');b.textContent=(a.label||a.name||'题目')+'：';line.appendChild(b);line.appendChild(document.createTextNode(a.value||''));det.appendChild(line)});
+    tdDet.appendChild(det);tr.appendChild(tdDet);
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);subBox.appendChild(table);
+}
+
+(async()=>{
+  try{await loadLiveForms()}catch(e){}
+  if(!$('livePage').classList.contains('hidden'))showLivePage();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&liveData)loadLiveFormData(false)});
+})();
+</script>
+</body></html>

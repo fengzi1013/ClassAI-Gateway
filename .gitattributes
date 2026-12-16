@@ -1,0 +1,18 @@
+# Normalize text files when committing
+* text=auto
+
+# Windows scripts must keep CRLF line endings
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Source and docs use LF
+*.py text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+
+# Third-party bundled runtime should not dominate GitHub language stats
+static/vendor/* linguist-vendored=true
